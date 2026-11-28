@@ -1,4 +1,4 @@
-﻿import { createBrowserRouter } from "react-router";
+﻿import { createBrowserRouter, Navigate } from "react-router";
 import App from "../layout/App";
 import ActivityDashboard from "../../features/activities/dashboard/ActivityDashboard";
 import ActivityForm from "../../features/activities/form/ActivitityForm";
@@ -10,7 +10,7 @@ import ServerError from "../../features/errors/ServerError";
 import LoginForm from "../../features/account/LoginForm";
 import RequireAuth from "./RequireAuth";
 import RegisterForm from "../../features/account/RegisterForm";
-// import ProfilePage from "../../features/profiles/ProfilePage";
+import ProfilePage from "../../features/profiles/ProfilePage";
 // import VerifyEmail from "../../features/account/VerifyEmail";
 // import ChangePasswordForm from "../../features/account/ChangePasswordForm";
 // import ForgotPasswordForm from "../../features/account/ForgotPasswordForm";
@@ -24,10 +24,12 @@ export const router = createBrowserRouter([
         children: [
             {
                 element: <RequireAuth/>, children: [
-                    {path: 'activities', element: <ActivityDashboard/>},
-                    {path: 'activities/:id', element: <ActivityDetailsPage/>},
-                    {path: 'createActivity', element: <ActivityForm key='create'/>},
+                    { path: 'activities', element: <ActivityDashboard/>},
+                    { path: 'activities/:id', element: <ActivityDetailsPage/>},
+                    { path: 'createActivity', element: <ActivityForm key='create'/>},
                     { path: 'manage/:id', element: <ActivityForm /> },
+                    { path: 'profiles/:id', element: <ProfilePage /> },
+                    
                 ]
             },
             {path: 'counter', element: <Counter/>},
@@ -36,6 +38,7 @@ export const router = createBrowserRouter([
             {path: 'server-error', element: <ServerError/>},
             {path: 'login', element: <LoginForm/>},
             {path: 'register', element: <RegisterForm/>},
+            { path: '*', element: <Navigate replace to='/not-found' /> }
         ]
     },
 ]);
